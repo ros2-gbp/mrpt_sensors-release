@@ -2,6 +2,11 @@
 Changelog for package novatel_oem6_msgs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+0.5.1 (2026-12-20)
+------------------
+* package.xml: use the SPDX license identifier BSD-3-Clause
+* Contributors: Jose Luis Blanco-Claraco
+
 0.5.0 (2026-11-14)
 ------------------
 

@@ -1,1 +1,1 @@
-{"base": "d216cecc", "parent": "debian/rolling/mrpt_sensor_gnss_nmea", "previous": "9a5cb6d9", "trim": "", "trimbase": ""}
+{"base": "fae1c8cd", "parent": "debian/rolling/mrpt_sensor_gnss_nmea", "previous": "8e212de3", "trim": "", "trimbase": ""}

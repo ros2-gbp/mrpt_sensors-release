@@ -2,6 +2,11 @@
 Changelog for package mrpt_sensor_bumblebee_stereo
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+0.5.1 (2026-12-20)
+------------------
+* Optional calibration_file: camera_info next to every image topic and the calibrated right camera pose (`#28 <https://github.com/mrpt-ros-pkg/mrpt_sensors/issues/28>`_)
+* Contributors: Jose Luis Blanco-Claraco
+
 0.5.0 (2026-11-14)
 ------------------
 * Lossless raw Bayer images by default (bayer_decoding:=true publishes rgb8 instead).

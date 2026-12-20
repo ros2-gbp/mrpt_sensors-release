@@ -281,6 +281,10 @@ void GenericSensorNode::run()
   const double rate = sensors_.at(0)->getProcessRate();
   RCLCPP_INFO(this->get_logger(), "Starting run() at %.02f Hz", rate);
 
+  // A single executor for the whole loop, instead of creating one per spin:
+  rclcpp::executors::SingleThreadedExecutor executor;
+  executor.add_node(this->get_node_base_interface());
+
   rclcpp::Rate loop_rate(rate);
   while (rclcpp::ok())
   {
@@ -347,7 +351,7 @@ void GenericSensorNode::run()
     {
       break;
     }
-    rclcpp::spin_some(this->get_node_base_interface());
+    executor.spin_some();
     loop_rate.sleep();
   }
 }
@@ -392,7 +396,8 @@ void GenericSensorNode::process_observation(const mrpt::obs::CObservation::Ptr& 
   }
   stamp_last_obs_ = tNow;
   obs_count_++;
-  diag_updater_.force_update();
+  // Diagnostics go out at the updater period, not once per observation: a
+  // high-rate sensor would flood /diagnostics.
 
   // generic MRPT observation object:
   if (!publish_mrpt_obs_topic_.empty())

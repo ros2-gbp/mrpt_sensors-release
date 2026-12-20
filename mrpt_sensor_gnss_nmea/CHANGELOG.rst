@@ -2,6 +2,9 @@
 Changelog for package mrpt_sensor_gnss_nmea
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+0.5.1 (2026-12-20)
+------------------
+
 0.5.0 (2026-11-14)
 ------------------
 * Publish the sensor pose to /tf_static instead of periodically to /tf.
